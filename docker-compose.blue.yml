@@ -1,0 +1,17 @@
+services:
+  ml-blue:
+    container_name: ml-blue
+    build: .
+    environment:
+      MODEL_VERSION: v1.0.0
+      MODEL_PATH: models/model_v1.pkl
+      LOG_LEVEL: INFO
+    ports:
+      - "8081:8080"
+    networks:
+      - mlnet
+
+networks:
+  mlnet:
+    external: true
+    name: mlnet

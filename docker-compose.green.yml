@@ -1,0 +1,17 @@
+services:
+  ml-green:
+    container_name: ml-green
+    build: .
+    environment:
+      MODEL_VERSION: v1.1.0
+      MODEL_PATH: models/model_v1_1.pkl
+      LOG_LEVEL: INFO
+    ports:
+      - "8082:8080"
+    networks:
+      - mlnet
+
+networks:
+  mlnet:
+    external: true
+    name: mlnet

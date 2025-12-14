@@ -1,0 +1,17 @@
+services:
+  ml-lb:
+    container_name: ml-lb
+    image: nginx:1.27-alpine
+    ports:
+      - "8092:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./nginx/upstreams:/etc/nginx/upstreams
+    networks:
+      - mlnet
+
+networks:
+  mlnet:
+    external: true
+    name: mlnet
